@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classificador de Resíduos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow">Classificação de Imagens com Teachable Machine</p>
+      <h1>Classificador de resíduos orgânicos e recicláveis</h1>
+      <p class="hero-text">
+        Envie uma imagem para testar o modelo exportado em TensorFlow.js.
+        A aplicação procura automaticamente os arquivos em <code>modelo/</code>.
+      </p>
+      <div class="hero-actions">
+        <span id="model-badge" class="badge badge-warn">Modelo não carregado</span>
+        <button id="reload-model-button" class="secondary-button" type="button">
+          Recarregar modelo
+        </button>
+      </div>
+    </section>
+
+    <section class="panel panel-controls">
+      <div class="panel-header">
+        <h2>Entrada</h2>
+        <p>Selecione uma imagem JPG, PNG, JPEG, BMP, WEBP ou JFIF.</p>
+      </div>
+
+      <label class="upload-box" for="image-input">
+        <input id="image-input" type="file" accept="image/png, image/jpeg, image/jpg, image/bmp, image/webp, image/jfif">
+        <span class="upload-title">Escolher imagem</span>
+        <span class="upload-subtitle">Clique para selecionar um arquivo do seu computador</span>
+      </label>
+
+      <button id="predict-button" class="primary-button" type="button" disabled>
+        Classificar imagem
+      </button>
+
+      <p id="status-message" class="status-message" aria-live="polite">
+        Carregando configuração inicial da aplicação...
+      </p>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel panel-preview">
+        <div class="panel-header">
+          <h2>Pré-visualização</h2>
+          <p>A imagem enviada será usada como entrada do modelo.</p>
+        </div>
+
+        <div class="preview-frame">
+          <img id="preview-image" alt="Pré-visualização da imagem enviada">
+          <p id="preview-placeholder" class="preview-placeholder">
+            Nenhuma imagem selecionada.
+          </p>
+        </div>
+      </article>
+
+      <article class="panel panel-results">
+        <div class="panel-header">
+          <h2>Resultado</h2>
+          <p>As probabilidades são exibidas para cada classe conhecida pelo modelo.</p>
+        </div>
+
+        <div class="result-highlight">
+          <span class="result-label">Classe prevista</span>
+          <strong id="predicted-class">Aguardando modelo</strong>
+        </div>
+
+        <div class="result-highlight">
+          <span class="result-label">Confiança da previsão</span>
+          <strong id="predicted-confidence">--</strong>
+        </div>
+
+        <div class="probabilities">
+          <div class="probabilities-header">
+            <span>Probabilidade por classe</span>
+          </div>
+          <ul id="probability-list" class="probability-list">
+            <li class="probability-empty">As probabilidades aparecerão aqui após a classificação.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel panel-info">
+      <div class="panel-header">
+        <h2>Arquivos esperados do modelo</h2>
+        <p>Coloque a exportação do Teachable Machine exatamente nestes caminhos:</p>
+      </div>
+
+      <div class="paths">
+        <code>modelo/model.json</code>
+        <code>modelo/metadata.json</code>
+        <code>modelo/weights.bin</code>
+        <code>modelo/keras_model.h5</code>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
